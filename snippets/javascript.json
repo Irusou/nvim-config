@@ -1,12 +1,11 @@
 {
-  "Console log": {
-    "prefix": "log",
-    "body": ["console.log($1)"],
-    "description": "console.log"
-  },
   "Console log with label": {
-    "prefix": "clg",
+    "prefix": "log",
     "body": ["console.log({$1})"]
+  },
+  "Console time with label": {
+    "prefix": "time",
+    "body": ["console.time('$1')\nconsole.timeEnd('$1')"]
   },
   "useState": {
     "prefix": ["useState", "ust"],
