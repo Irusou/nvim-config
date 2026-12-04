@@ -1,8 +1,4 @@
 {
-  "Console.WriteLine": {
-    "prefix": "cl",
-    "body": ["Console.WriteLine($1);"]
-  },
   "Console.Write": {
     "prefix": "cw",
     "body": ["Console.Write($1);"]
