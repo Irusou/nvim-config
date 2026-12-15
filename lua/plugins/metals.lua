@@ -35,6 +35,7 @@ return {
         map("K", vim.lsp.buf.hover, "Hover")
         map("<leader>rn", vim.lsp.buf.rename, "Rename")
         map("<leader>ca", vim.lsp.buf.code_action, "Code action")
+        map("<leader>ws", require("metals").hover_worksheet, "Hover worksheet")
         map("<leader>mc", function()
           require("telescope").extensions.metals.commands()
         end, "Metals commands")
