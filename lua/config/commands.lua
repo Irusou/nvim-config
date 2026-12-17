@@ -9,15 +9,3 @@ vim.api.nvim_create_user_command("Theme", function(opts)
     switcher.pick_theme()
   end
 end, { nargs = "?", complete = function() return switcher.themes end })
-
--- open an image command
-vim.api.nvim_create_user_command("Img", function(opts)
-  local filename = opts.args
-
-  if filename == "" then
-    filename = vim.fn.expand("<cfile>")
-  end
-
-  vim.fn.jobstart({ "cmd.exe", "/c", "start", "", filename }, { detach = true })
-end, {
-  nargs = "?", complete = "file" })
