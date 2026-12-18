@@ -2,18 +2,17 @@ return {
   "folke/trouble.nvim",
   cmd = "Trouble",
   opts = {
-    focus = true,        -- jump into the Trouble window when it opens
-    auto_close = true,   -- close it when the list is empty
-    auto_preview = true, -- preview the item under the cursor
+    focus = true,
+    auto_close = false, -- keep the panel open even when empty, so you can tell it ran
+    auto_preview = false,
     modes = {
-      errors = {
+      lsp = { win = { position = "right" } },
+      -- errors only, current buffer
+      buf_errors = {
         mode = "diagnostics",
-        filter = function(items)
-          return vim.tbl_filter(function(item)
-            return item.severity == vim.diagnostic.severity.ERROR
-          end, items)
-        end,
+        filter = { buf = 0, severity = vim.diagnostic.severity.ERROR },
       },
+      -- every severity, current buffer
       buf_diagnostics = {
         mode = "diagnostics",
         filter = { buf = 0 },
@@ -21,8 +20,9 @@ return {
     },
   },
   keys = {
-    { "<leader>ja", "<cmd>Trouble buf_diagnostics toggle<cr>", desc = "Buffer diagnostics (all types)" },
-    { "<leader>je", "<cmd>Trouble errors toggle<cr>",          desc = "Project errors only" },
+    { "<leader>je", "<cmd>Trouble buf_errors toggle<cr>",      desc = "Buffer errors" },
+    { "<leader>jb", "<cmd>Trouble buf_diagnostics toggle<cr>", desc = "Buffer diagnostics (all)" },
+    { "<leader>ja", "<cmd>Trouble diagnostics toggle<cr>",     desc = "Project diagnostics (all)" },
     {
       "[q",
       function()
