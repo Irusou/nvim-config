@@ -12,8 +12,7 @@ return {
           globalstatus = true,
         },
         sections = {
-          -- lualine_a = { { "mode", fmt = function(s) return s:sub(1, 1) end } },
-          lualine_a = { "mode" },
+          lualine_a = { { "mode", fmt = function(s) return s:sub(1, 1) end } },
           lualine_b = { { "branch", fmt = function(s) return #s > 15 and s:sub(1, 14) .. "…" or s end }, 'diff' },
           lualine_c = {
             {
@@ -41,14 +40,13 @@ return {
           },
           lualine_y = {
             {
-              function()
-                local clients = vim.lsp.get_clients({ bufnr = 0 })
-                if #clients == 0 then return "" end
-                local names = {}
-                for _, c in ipairs(clients) do table.insert(names, c.name) end
-                return " " .. table.concat(names, ", ")
+              function() return "⚠ no LSP" end,
+              cond = function()
+                return vim.bo.buftype == "" and #vim.lsp.get_clients({ bufnr = 0 }) == 0
               end,
-            }, { 'filetype', icon_only = true }
+              color = "DiagnosticWarn", -- uses your colorscheme's warning color
+            },
+            { 'filetype', icon_only = true }
           },
           lualine_z = { { 'location', padding = 0 } }
         },
