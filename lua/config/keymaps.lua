@@ -18,6 +18,9 @@ map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "Toggle nvim-tree" })
 map('n', '<leader>fe', '<cmd>NvimTreeFocus<CR>', { desc = 'Focus nvim-tree' })
 map("v", "J", ":m '>+1<CR>gv=gv")
 map("v", "K", ":m '<-2<CR>gv=gv")
+map("n", "<leader>h", function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = "Toggle inlay-hints" })
 vim.g.user_emmet_expandabbr_key = "<Tab>"
 
 -- move to start/end of line

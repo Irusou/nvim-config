@@ -17,12 +17,31 @@ require("mason-lspconfig").setup({
 local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 vim.lsp.config("lua_ls", {
-  capabilities = capabilities
+  capabilities = capabilities,
+  settings = {
+    Lua = { hint = { enable = true } }
+  }
 })
 
 vim.lsp.config("ts_ls", {
   capabilities = capabilities,
-  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" }
+  filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+  settings = {
+    typescript = {
+      inlayHints = {
+        includeInlayParameterNameHints = 'all',
+        includeInlayVariableTypeHints = true,
+        includeInlayFunctionLikeReturnTypeHints = true
+      }
+    },
+    javascript = {
+      inlayHints = {
+        includeInlayParameterNameHints = 'all',
+        includeInlayVariableTypeHints = true,
+        includeInlayFunctionLikeReturnTypeHints = true
+      }
+    },
+  }
 })
 
 vim.lsp.config("html", {
@@ -39,7 +58,20 @@ vim.lsp.config("rust_analyzer", {
 })
 
 vim.lsp.config("gopls", {
-  capabilities = capabilities
+  capabilities = capabilities,
+  settings = {
+    gopls = {
+      hints = {
+        assignVariableTypes = true,
+        compositeLiteralFields = true,
+        compositeLiteralTypes = true,
+        constantValues = true,
+        functionTypeParameters = true,
+        parameterNames = true,
+        rangeVariableTypes = true
+      }
+    }
+  }
 })
 
 vim.lsp.config("jsonls", {
@@ -56,6 +88,9 @@ vim.lsp.config("roslyn", {
     ["csharp|inlay_hints"] = {
       csharp_enable_inlay_hints_for_implicit_object_creation = true,
       csharp_enable_inlay_hints_for_implicit_variable_types = true,
+      csharp_enable_inlay_hints_for_types = true,
+      csharp_enable_inlay_hints_for_lambda_parameter_types = true,
+      csharp_enable_inlay_hints_for_parameters = true,
     },
     ["csharp|code_lens"] = {
       dotnet_enable_references_code_lens = true,
@@ -85,3 +120,5 @@ vim.lsp.enable({
   "html",
   "cssls",
 })
+
+vim.lsp.inlay_hint.enable(true)
